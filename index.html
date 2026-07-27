@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة نخبة إتقان الأعمال | Elite Work Perfection Co</title>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Font Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ambient Liquid Mesh Background Blobs (Gold & Navy Theme) -->
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Glassmorphism Card with 3D Parallax Tilt -->
+        <article class="glass-card" id="card">
+            <!-- Glow Border Accent -->
+            <div class="card-glow-border"></div>
+
+            <!-- Top Header Actions -->
+            <div class="card-top-bar">
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text" id="status-text">شركة موثقة</span>
+                </div>
+                <div class="top-controls">
+                    <button class="icon-btn" id="qr-btn" onclick="openQRModal()" title="رمز QR">
+                        <i class="fas fa-qrcode"></i>
+                    </button>
+                    <button class="icon-btn" id="share-btn" onclick="shareCard()" title="مشاركة الكارت">
+                        <i class="fas fa-share-nodes"></i>
+                    </button>
+                    <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="تغيير المظهر">
+                        <i class="fas fa-moon" id="dark-mode-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile / Logo Header -->
+            <div class="profile-header">
+                <div class="logo-wrapper">
+                    <div class="logo-ring"></div>
+                    <img src="logo.png" alt="شعار شركة نخبة إتقان الأعمال" class="profile-img" id="logo">
+                </div>
+                <h1 class="company-name" id="company">شركة نخبة إتقان الأعمال</h1>
+                <p class="company-sub ltr-text" id="company-en">Elite Work Perfection Co.</p>
+                <p class="company-tagline ltr-text" id="company-tagline">Integrated Solutions</p>
+            </div>
+
+            <!-- Quick Action Buttons Grid (3 Buttons: WhatsApp, Email, Website) -->
+            <div class="quick-actions-bar">
+                <a id="quick-whatsapp" href="#" target="_blank" class="quick-action-item whatsapp" title="تواصل عبر الواتساب">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>واتساب</span>
+                </a>
+                <a id="quick-email" href="#" class="quick-action-item email" title="إرسال بريد">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>البريد</span>
+                </a>
+                <a id="quick-website" href="http://elitewp.sa/" target="_blank" class="quick-action-item website" title="زيارة الموقع">
+                    <i class="fas fa-globe"></i>
+                    <span>الموقع</span>
+                </a>
+            </div>
+
+            <!-- Contact Details List (Centered Rectangles) -->
+            <div class="contact-details">
+
+                <!-- Phone 1 / WhatsApp Card 1 -->
+                <div class="detail-card">
+                    <div class="detail-icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-phone1">الواتساب / الرقم الأول</span>
+                        <a id="phone1" href="#" target="_blank" class="detail-value ltr-text"></a>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('phone1')" title="نسخ الرقم">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Phone 2 / WhatsApp Card 2 -->
+                <div class="detail-card">
+                    <div class="detail-icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-phone2">الواتساب / الرقم الثاني</span>
+                        <a id="phone2" href="#" target="_blank" class="detail-value ltr-text"></a>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('phone2')" title="نسخ الرقم">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Email Card -->
+                <div class="detail-card">
+                    <div class="detail-icon email-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-email">البريد الإلكتروني</span>
+                        <a id="email" href="#" target="_blank" class="detail-value ltr-text"></a>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('email')" title="نسخ البريد">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Website Card -->
+                <div class="detail-card">
+                    <div class="detail-icon web-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-website">الموقع الإلكتروني الرسمي</span>
+                        <a id="website" href="http://elitewp.sa/" target="_blank" class="detail-value ltr-text">http://elitewp.sa/</a>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('website')" title="نسخ الموقع">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Address Card -->
+                <div class="detail-card">
+                    <div class="detail-icon location-icon">
+                        <i class="fas fa-location-dot"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-address">العنوان الرئيسي</span>
+                        <span id="address-ar" class="detail-value text-ar"></span>
+                        <span id="address-en" class="detail-sub ltr-text"></span>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('address')" title="نسخ العنوان">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Save vCard Button -->
+            <button class="vcard-btn" onclick="downloadVCard()">
+                <div class="btn-glow"></div>
+                <i class="fas fa-address-card"></i>
+                <span id="vcard-btn-text">حفظ جهة الاتصال (vCard)</span>
+                <i class="fas fa-arrow-down-long download-arrow"></i>
+            </button>
+
+            <!-- Footer Badge -->
+            <div class="card-footer">
+                <span id="footer-text"></span>
+            </div>
+        </article>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="modal-backdrop" id="qr-modal" onclick="closeQRModal(event)">
+        <div class="modal-glass">
+            <button class="modal-close" onclick="closeQRModalDirect()">&times;</button>
+            <div class="modal-header">
+                <i class="fas fa-qrcode modal-icon"></i>
+                <h3>امسح الكود للتواصل</h3>
+                <p>امسح بواسطة الكاميرا للحصول على بيانات الاتصال فوراً</p>
+            </div>
+            <div class="qr-container">
+                <img id="qr-image" src="" alt="جاري تحميل رمز QR...">
+            </div>
+            <button class="modal-btn" onclick="closeQRModalDirect()">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
